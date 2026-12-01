@@ -578,6 +578,14 @@ section[id],
   border-radius: 999px;
 }
 
+.project-stack {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: $purple;
+  margin: 4px 0 8px;
+  letter-spacing: 0.2px;
+}
+
 .user-projects {
   display: flex;
   flex-direction: column;
