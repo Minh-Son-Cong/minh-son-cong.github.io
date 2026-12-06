@@ -237,18 +237,36 @@ document.addEventListener("DOMContentLoaded", function () {
       "contact.title": "Contact",
       "contact.subtitle": "Vous souhaitez échanger à propos d'un projet, d'une alternance ou d'un stage ? N'hésitez pas à me contacter.",
       "contact.tel.label": "Téléphone",
-      "contact.mail.label": "Mail",
+      "contact.mail.label": "Adresse e-mail",
       "contact.univ_mail.label": "Email universitaire",
       "contact.github.label": "GitHub",
       "contact.git.label": "Git (GitLab Univ. Lille)",
       "contact.linkedin.label": "LinkedIn",
-      "contact.address.label": "Adresse",
+      "contact.address.label": "Localisation",
+      "contact.social.title": "Retrouvez-moi également sur",
+      "contact.form.name": "Nom complet",
+      "contact.form.name_ph": "Votre nom",
+      "contact.form.email": "Votre adresse e-mail",
+      "contact.form.email_ph": "vous@exemple.com",
+      "contact.form.subject": "Objet",
+      "contact.form.subject_ph": "Objet de votre message",
+      "contact.form.message": "Message",
+      "contact.form.message_ph": "Écrivez votre message ici...",
+      "contact.form.submit": "Envoyer le message",
+      "contact.form.note": "Vos informations seront utilisées uniquement pour répondre à votre message.",
+      "contact.form.sent": "Ouverture de votre client de messagerie...",
       "cv.title": "Mon CV",
       "cv.subtitle": "Consultez mon curriculum vitae en ligne ou téléchargez-le directement au format PDF.",
       "cv.view": "Consulter mon CV",
       "cv.download": "Télécharger mon CV",
       "cv.back": "Retour au portfolio",
-      "footer.built": "Propulsé par Jekyll · Thème"
+      "footer.built": "Propulsé par Jekyll · Thème",
+      "footer.nav.title": "Navigation",
+      "footer.nav.home": "Accueil",
+      "footer.contact.title": "Restons en contact",
+      "footer.contact.cta": "Envoyer un message",
+      "footer.rights": "Tous droits réservés.",
+      "footer.back_top": "Retour en haut"
     },
     en: {
       "page.title": "Minh-Son CONG | Portfolio",
@@ -366,23 +384,42 @@ document.addEventListener("DOMContentLoaded", function () {
       "contact.title": "Contact",
       "contact.subtitle": "Interested in discussing a project, work-study opportunity, or internship? Feel free to reach out.",
       "contact.tel.label": "Phone",
-      "contact.mail.label": "Email",
+      "contact.mail.label": "Email address",
       "contact.univ_mail.label": "University Email",
       "contact.github.label": "GitHub",
       "contact.git.label": "Git (Univ. Lille GitLab)",
       "contact.linkedin.label": "LinkedIn",
-      "contact.address.label": "Address",
+      "contact.address.label": "Location",
+      "contact.social.title": "Find me also on",
+      "contact.form.name": "Full name",
+      "contact.form.name_ph": "Your name",
+      "contact.form.email": "Your email address",
+      "contact.form.email_ph": "you@example.com",
+      "contact.form.subject": "Subject",
+      "contact.form.subject_ph": "Subject of your message",
+      "contact.form.message": "Message",
+      "contact.form.message_ph": "Write your message here...",
+      "contact.form.submit": "Send message",
+      "contact.form.note": "Your information will only be used to reply to your message.",
+      "contact.form.sent": "Opening your email client...",
       "cv.title": "My Resume",
       "cv.subtitle": "View my resume online or download it directly as a PDF.",
       "cv.view": "View my Resume",
       "cv.download": "Download my Resume",
       "cv.back": "Back to portfolio",
-      "footer.built": "Built with Jekyll · Theme"
+      "footer.built": "Built with Jekyll · Theme",
+      "footer.nav.title": "Navigation",
+      "footer.nav.home": "Home",
+      "footer.contact.title": "Stay in touch",
+      "footer.contact.cta": "Send a message",
+      "footer.rights": "All rights reserved.",
+      "footer.back_top": "Back to top"
     }
   };
 
   var langButtons = document.querySelectorAll(".lang-btn");
   var i18nElements = document.querySelectorAll("[data-i18n]");
+  var i18nPlaceholders = document.querySelectorAll("[data-i18n-placeholder]");
 
   function setLanguage(lang) {
     var dict = translations[lang] || translations.fr;
@@ -396,6 +433,14 @@ document.addEventListener("DOMContentLoaded", function () {
       var key = el.getAttribute("data-i18n");
       if (dict[key]) {
         el.textContent = dict[key];
+      }
+    }
+
+    for (var p = 0; p < i18nPlaceholders.length; p++) {
+      var phEl = i18nPlaceholders[p];
+      var phKey = phEl.getAttribute("data-i18n-placeholder");
+      if (dict[phKey]) {
+        phEl.setAttribute("placeholder", dict[phKey]);
       }
     }
 
@@ -462,5 +507,48 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("scroll", function () {
       navbar.classList.toggle("scrolled", window.scrollY > 20);
     }, { passive: true });
+  }
+
+  // Contact form character counter & mailto submit
+  var contactMsg = document.getElementById("contact-message");
+  var contactCharCurrent = document.getElementById("contact-char-current");
+  if (contactMsg && contactCharCurrent) {
+    contactMsg.addEventListener("input", function () {
+      contactCharCurrent.textContent = String(contactMsg.value.length);
+    });
+  }
+
+  var contactForm = document.getElementById("contact-form");
+  var contactStatus = document.getElementById("contact-form-status");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var targetEmail = contactForm.getAttribute("data-email") || "duson3614@gmail.com";
+      var nameVal = (document.getElementById("contact-name").value || "").trim();
+      var emailVal = (document.getElementById("contact-email").value || "").trim();
+      var subjectVal = (document.getElementById("contact-subject").value || "").trim();
+      var messageVal = (document.getElementById("contact-message").value || "").trim();
+
+      var bodyText = "Nom: " + nameVal + "\nEmail: " + emailVal + "\n\n" + messageVal;
+      var mailtoUrl = "mailto:" + encodeURIComponent(targetEmail) +
+        "?subject=" + encodeURIComponent(subjectVal) +
+        "&body=" + encodeURIComponent(bodyText);
+
+      if (contactStatus) {
+        var lang = document.documentElement.getAttribute("lang") || "fr";
+        var dict = translations[lang] || translations.fr;
+        contactStatus.textContent = dict["contact.form.sent"] || "";
+      }
+      window.location.href = mailtoUrl;
+    });
+  }
+
+  // Smooth scroll back to top
+  var backToTop = document.getElementById("back-to-top");
+  if (backToTop) {
+    backToTop.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 }, false);
