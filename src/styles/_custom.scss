@@ -1309,8 +1309,8 @@ section[id],
 /* Redesigned Interests Section (Featured Photo Cards + Compact Row) */
 .interests-featured-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
   margin-top: 28px;
 }
 
@@ -1452,7 +1452,7 @@ section[id],
   box-shadow: 0 6px 14px rgba(26, 34, 44, 0.16);
 }
 
-@media only screen and (max-width: 760px) {
+@media only screen and (max-width: 900px) {
   .interests-featured-grid,
   .interests-extra-grid {
     grid-template-columns: 1fr;
