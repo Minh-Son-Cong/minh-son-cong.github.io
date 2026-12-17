@@ -1,21 +1,52 @@
 <div class="user-details">
   <h2 class="section-title" data-i18n="interests.title">Centres d'intérêt</h2>
-  <p data-i18n="interests.subtitle">Ce qui nourrit ma curiosité au quotidien en dehors des cours et des projets.</p>
+  <p data-i18n="interests.subtitle">Ce qui nourrit ma curiosité et mon énergie au quotidien en dehors des cours et des projets.</p>
 </div>
-<div class="user interests-grid">
-  <div class="tech interest-item">
-    <i class="fa fa-shield interest-icon" aria-hidden="true"></i>
+
+<div class="interests-featured-grid">
+  <article class="interest-photo-card">
+    <a class="interest-photo-media" href="{{ "/assets/img/interests/football.jpg" | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ "/assets/img/interests/football.jpg" | prepend: site.baseurl }}" alt="Football — Match sur le terrain" loading="lazy" />
+      <span class="interest-photo-badge">
+        <i class="fa fa-futbol-o" aria-hidden="true"></i>
+        <span data-i18n="interests.football.badge">Sport collectif</span>
+      </span>
+    </a>
+    <div class="interest-photo-body">
+      <h3 data-i18n="interests.football.title">Football</h3>
+      <p data-i18n="interests.football.desc">Pratique régulière du football en équipe : esprit collectif, communication sur le terrain, endurance et dépassement de soi.</p>
+    </div>
+  </article>
+
+  <article class="interest-photo-card">
+    <a class="interest-photo-media" href="{{ "/assets/img/interests/volunteering.jpg" | prepend: site.baseurl }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ "/assets/img/interests/volunteering.jpg" | prepend: site.baseurl }}" alt="Activités bénévoles — Événement solidaire Tết Sum Vầy" loading="lazy" />
+      <span class="interest-photo-badge">
+        <i class="fa fa-heart" aria-hidden="true"></i>
+        <span data-i18n="interests.volunteer.badge">Engagement</span>
+      </span>
+    </a>
+    <div class="interest-photo-body">
+      <h3 data-i18n="interests.volunteer.title">Activités bénévoles</h3>
+      <p data-i18n="interests.volunteer.desc">Participation à des actions solidaires et associatives (comme l'événement caritatif « Tết Sum Vầy » auprès d'élèves) : partage, entraide et sens des responsabilités.</p>
+    </div>
+  </article>
+</div>
+
+<div class="interests-extra-grid">
+  <div class="interest-mini-card">
+    <span class="interest-mini-icon"><i class="fa fa-shield" aria-hidden="true"></i></span>
     <h3 data-i18n="interests.i1.title">Cybersécurité &amp; Veille</h3>
     <p data-i18n="interests.i1.desc">Suivi de l'actualité sécurité, challenges techniques (CTF) et bonnes pratiques de protection des systèmes.</p>
   </div>
-  <div class="tech interest-item">
-    <i class="fa fa-server interest-icon" aria-hidden="true"></i>
+  <div class="interest-mini-card">
+    <span class="interest-mini-icon"><i class="fa fa-server" aria-hidden="true"></i></span>
     <h3 data-i18n="interests.i2.title">Open Source &amp; Homelab</h3>
     <p data-i18n="interests.i2.desc">Expérimentation de services auto-hébergés, administration Linux et découverte d'outils open source.</p>
   </div>
-  <div class="tech interest-item">
-    <i class="fa fa-headphones interest-icon" aria-hidden="true"></i>
-    <h3 data-i18n="interests.i3.title">Musique, Sport &amp; Tech</h3>
-    <p data-i18n="interests.i3.desc">Écoute musicale, activités sportives et exploration de nouvelles technologies matérielles et logicielles.</p>
+  <div class="interest-mini-card">
+    <span class="interest-mini-icon"><i class="fa fa-headphones" aria-hidden="true"></i></span>
+    <h3 data-i18n="interests.i3.title">Musique &amp; Tech</h3>
+    <p data-i18n="interests.i3.desc">Écoute musicale et exploration continue de nouvelles technologies matérielles et logicielles.</p>
   </div>
 </div>

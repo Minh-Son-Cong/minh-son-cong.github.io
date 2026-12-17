@@ -227,13 +227,19 @@ document.addEventListener("DOMContentLoaded", function () {
       "saevm.gallery.c1": "Configuration de la machine virtuelle sous VirtualBox",
       "saevm.gallery.c2": "Tableau de bord du serveur Forgejo",
       "interests.title": "Centres d'intérêt",
-      "interests.subtitle": "Ce qui nourrit ma curiosité au quotidien en dehors des cours et des projets.",
+      "interests.subtitle": "Ce qui nourrit ma curiosité et mon énergie au quotidien en dehors des cours et des projets.",
+      "interests.football.badge": "Sport collectif",
+      "interests.football.title": "Football",
+      "interests.football.desc": "Pratique régulière du football en équipe : esprit collectif, communication sur le terrain, endurance et dépassement de soi.",
+      "interests.volunteer.badge": "Engagement",
+      "interests.volunteer.title": "Activités bénévoles",
+      "interests.volunteer.desc": "Participation à des actions solidaires et associatives (comme l'événement caritatif « Tết Sum Vầy » auprès d'élèves) : partage, entraide et sens des responsabilités.",
       "interests.i1.title": "Cybersécurité & Veille",
       "interests.i1.desc": "Suivi de l'actualité sécurité, challenges techniques (CTF) et bonnes pratiques de protection des systèmes.",
       "interests.i2.title": "Open Source & Homelab",
       "interests.i2.desc": "Expérimentation de services auto-hébergés, administration Linux et découverte d'outils open source.",
-      "interests.i3.title": "Musique, Sport & Tech",
-      "interests.i3.desc": "Écoute musicale, activités sportives et exploration de nouvelles technologies matérielles et logicielles.",
+      "interests.i3.title": "Musique & Tech",
+      "interests.i3.desc": "Écoute musicale et exploration continue de nouvelles technologies matérielles et logicielles.",
       "contact.title": "Contact",
       "contact.subtitle": "Vous souhaitez échanger à propos d'un projet, d'une alternance ou d'un stage ? N'hésitez pas à me contacter.",
       "contact.tel.label": "Téléphone",
@@ -374,13 +380,19 @@ document.addEventListener("DOMContentLoaded", function () {
       "saevm.gallery.c1": "VirtualBox VM configuration & setup",
       "saevm.gallery.c2": "Forgejo Git server dashboard",
       "interests.title": "Interests",
-      "interests.subtitle": "What keeps me curious and motivated outside of classes and coursework.",
+      "interests.subtitle": "What keeps me curious, active, and motivated outside of classes and coursework.",
+      "interests.football.badge": "Team Sport",
+      "interests.football.title": "Football",
+      "interests.football.desc": "Regular team football player: strong team spirit, on-field communication, endurance, and pushing personal limits.",
+      "interests.volunteer.badge": "Community",
+      "interests.volunteer.title": "Volunteering",
+      "interests.volunteer.desc": "Participating in community and charity initiatives (such as the \"Tết Sum Vầy\" outreach event for students): sharing, solidarity, and a strong sense of responsibility.",
       "interests.i1.title": "Cybersecurity & Tech Watch",
       "interests.i1.desc": "Following security news, solving technical challenges (CTF), and learning system hardening best practices.",
       "interests.i2.title": "Open Source & Homelab",
       "interests.i2.desc": "Experimenting with self-hosted services, Linux administration, and open-source tooling.",
-      "interests.i3.title": "Music, Sports & Tech",
-      "interests.i3.desc": "Listening to music, staying active through sports, and exploring new hardware and software technologies.",
+      "interests.i3.title": "Music & Tech",
+      "interests.i3.desc": "Listening to music and continuously exploring new hardware and software technologies.",
       "contact.title": "Contact",
       "contact.subtitle": "Interested in discussing a project, work-study opportunity, or internship? Feel free to reach out.",
       "contact.tel.label": "Phone",
@@ -550,5 +562,25 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
+  }
+
+  // Subtle scroll reveal for sections
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var sections = document.querySelectorAll(".site-section");
+    if (sections.length) {
+      document.documentElement.classList.add("js-reveal");
+      var observer = new IntersectionObserver(function (entries) {
+        for (var idx = 0; idx < entries.length; idx++) {
+          if (entries[idx].isIntersecting) {
+            entries[idx].target.classList.add("is-visible");
+            observer.unobserve(entries[idx].target);
+          }
+        }
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+
+      for (var s = 0; s < sections.length; s++) {
+        observer.observe(sections[s]);
+      }
+    }
   }
 }, false);
